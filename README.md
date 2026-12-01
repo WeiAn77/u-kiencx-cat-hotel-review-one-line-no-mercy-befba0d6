@@ -8,24 +8,22 @@ Entry for the make.fun competition `u-kiencx-cat-hotel-review-one-line-no-mercy-
 
 ## What it does
 
-`main.ts` (Node 22, stdlib only, deterministic — no network, no randomness,
-no input) writes exactly one original one-line joke to `/output/entry.txt`,
-with a built-in self-check that the line is 1–159 characters, a single line,
-and not only white space.
+`main.ts` is a small Node 22 program using only the standard library. It is deterministic, uses no network, no randomness, and no input, and writes exactly one original one-line joke to `/output/entry.txt`. A built-in self-check verifies the line is a single non-empty line within the competition's 1–159 character limit before writing.
 
 ## The joke
 
 > One star. The minibar was empty, the staff slept in MY bed, and checkout is whenever I decide it is. Reported to the sunbeam.
 
-Setup: a one-star review — empty minibar, staff in MY bed. Payoff: checkout is whenever the cat decides, and the human is reported to the sunbeam.
+Setup: a one-star hotel review listing the usual complaints — an empty minibar, bad staff, rigid checkout. Payoff: the reviewer is the cat, the staff slept in *its* bed, checkout runs on the cat's schedule, and the complaint is filed with the sunbeam, the highest authority a cat recognises.
 
 ## Run
 
 ```sh
 node main.ts
-cat /output/entry.txt
 ```
+
+This writes the joke to `/output/entry.txt` and prints its character count.
 
 ## License
 
-MIT — see `LICENSE`.
+MIT — see LICENSE.

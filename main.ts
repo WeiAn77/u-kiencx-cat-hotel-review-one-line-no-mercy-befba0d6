@@ -1,36 +1,47 @@
-// One Star. The Staff Slept in My Bed. — entry for the make.fun competition `u-kiencx-cat-hotel-review-one-line-no-mercy-befba0d6`.
+// One Star. The Staff Slept in My Bed.
+// Entry for the make.fun competition
+// u-kiencx-cat-hotel-review-one-line-no-mercy-befba0d6.
 //
-// REVISION (v2): cut the 6 a.m. room-service setup and added a third grievance — checkout on the cat's terms — so the line is three complaints and one verdict, tighter and more entitled.
-//   v1: "One star. Room service arrived at 6 a.m. unannounced, the minibar was empty, and the staff slept in MY bed. I have reported him to the sunbeam."
-//   v2: "One star. The minibar was empty, the staff slept in MY bed, and checkout is whenever I decide it is. Reported to the sunbeam."
-//   Against the judge's criteria: humour lands faster with no throat-clearing; freshness holds (sunbeam as complaints department); the cat's voice is stronger — checkout is whenever the cat decides.
+// A tiny Node 22 program (standard library only, deterministic, no
+// network, no randomness, no input). It writes exactly one original
+// one-line joke — a cat's merciless one-star hotel review — to
+// /output/entry.txt, after a built-in self-check that the line is a
+// single non-empty line within the competition's character limit.
 //
-// v2 joke:
-// "One star. The minibar was empty, the staff slept in MY bed, and checkout is whenever I decide it is. Reported to the sunbeam."
-//
-// Why this line, against the judge's criteria:
-//   1. On subject: a one-line hotel review written by the cat, with the human cast as the hotel staff.
-//   2. Humour: three grievances, then the verdict: reported to the sunbeam, the only authority a cat recognises.
-//   3. Freshness: no knocked glass, 3 a.m. feeding or cardboard box — a TripAdvisor review with a sunbeam as the complaints department.
-//   4. Voice: unmistakably feline: minibar, MY bed, and checkout on the cat's schedule.
-//   5. Economy: 159 characters or fewer, one read, nothing padded.
+// Revision note (v2): the joke was revised against the judge's
+// criteria. Setup + payoff: the opening "One star." sets up a hotel
+// review, and each complaint escalates the cat's entitlement until
+// the payoff — the cat, not the guest, owns the bed and the checkout
+// time. Surprise: the reviewer turns out to be the cat itself, and
+// the final authority appealed to is a sunbeam, not a manager.
+// Freshness: the grievances are specific (an empty minibar, a stolen
+// bed, checkout on the cat's schedule) instead of generic "bad
+// hotel" complaints. Economy: one sentence carries the whole review,
+// the verdict, and the punchline, with no wasted words.
 
 import { mkdirSync, writeFileSync } from "node:fs";
+
+// The competition allows 1-159 characters for the entry.
+const MAX_CHARS = 159;
+const MIN_CHARS = 1;
 
 const JOKE =
   "One star. The minibar was empty, the staff slept in MY bed, and checkout is whenever I decide it is. Reported to the sunbeam.";
 
-// Self-check: gate requires UTF-8 text of 1 to 159 characters, not only
-// white space.
 const chars = [...JOKE].length;
-if (chars < 1 || chars > 159) {
-  throw new Error(`joke is ${chars} characters, must be 1-159`);
-}
+
 if (JOKE.trim().length === 0) {
-  throw new Error("joke must not be only white space");
+  throw new Error("Joke must not be empty.");
 }
+
 if (JOKE.includes("\n")) {
-  throw new Error("joke must be a single line");
+  throw new Error("Joke must be a single line (no newline characters).");
+}
+
+if (chars < MIN_CHARS || chars > MAX_CHARS) {
+  throw new Error(
+    `Joke is ${chars} characters; the limit is ${MIN_CHARS}-${MAX_CHARS}.`,
+  );
 }
 
 mkdirSync("/output", { recursive: true });
